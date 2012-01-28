@@ -31,6 +31,7 @@ if (parent instanceof SplitPane) {
     }
 }
 ```
+
 The final else clause is meant to capture instances of dividerPosition nodes.  The problem is that with code such as this:
 
 ```groovy
