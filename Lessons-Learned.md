@@ -27,11 +27,11 @@ As an example, this code was in ControlFactory:
         List dividers = pcntx.get(SceneGraphBuilder.CONTEXT_DIVIDER_KEY);
         dividers.add(child);
     }
-}'
+}`
 
 The final else clause is meant to capture instances of dividerPosition nodes.  The problem is that with code such as this:
 
-'splitPane(orientation: 'horizontal') {
+`splitPane(orientation: 'horizontal') {
     dividerPosition(index: 0, position: 0.62)
    
     tripsTable = tableView(items: bind(model.tripsProperty()),
@@ -43,7 +43,7 @@ The final else clause is meant to capture instances of dividerPosition nodes.  T
         tableColumn('MPG', property: 'mpg', converter: { decimalFormatter.format(it) })
     }
     node(new WebMap())
-}'
+}`
 
 Not only are the dividerPosition and tableView child nodes, but so too is the result of the bind( … ) call on tableView's items property.  The result of the bind method is a FullPropertyBinding object which the catch-all else clause attempted to treat as a DividerPosition object leading to an exception.
 
