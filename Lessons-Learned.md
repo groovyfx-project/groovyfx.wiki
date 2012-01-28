@@ -17,33 +17,34 @@ This is especially true if the object is a Node.
 ## Avoid assumptions about what child nodes your code will receive
 As an example, this code was in ControlFactory:
 
-`if (parent instanceof SplitPane) {    if (child instanceof Node) {
-        parent.items.add(child);
-    } else if (child instanceof List) {
-        parent.items.addAll(child);
-    } else { // todo this should be saved and set upon node complete
-        // so that all the items are saved first.
-        def pcntx = builder.getParentContext();
-        List dividers = pcntx.get(SceneGraphBuilder.CONTEXT_DIVIDER_KEY);
-        dividers.add(child);
+    if (parent instanceof SplitPane) {    
+        if (child instanceof Node) {
+            parent.items.add(child);
+        } else if (child instanceof List) {
+            parent.items.addAll(child);
+        } else { // todo this should be saved and set upon node complete
+            // so that all the items are saved first.
+            def pcntx = builder.getParentContext();
+            List dividers = pcntx.get(SceneGraphBuilder.CONTEXT_DIVIDER_KEY);
+            dividers.add(child);
+        }
     }
-}`
 
 The final else clause is meant to capture instances of dividerPosition nodes.  The problem is that with code such as this:
 
-`splitPane(orientation: 'horizontal') {
-    dividerPosition(index: 0, position: 0.62)
+    splitPane(orientation: 'horizontal') {
+        dividerPosition(index: 0, position: 0.62)
    
-    tripsTable = tableView(items: bind(model.tripsProperty()),
-                           columnResizePolicy: TableView.CONSTRAINED_RESIZE_POLICY) {
-        tableColumn('ID', property: 'id')
-        tableColumn('Start Time', property: 'start', converter: { it.toString(dateFormat) })
-        tableColumn('Duration', property: 'duration', converter: { durationFormatter.print(it) })
-        tableColumn('Miles', property: 'miles', converter: { decimalFormatter.format(it) })
-        tableColumn('MPG', property: 'mpg', converter: { decimalFormatter.format(it) })
+        tripsTable = tableView(items: bind(model.tripsProperty()),
+                               columnResizePolicy: TableView.CONSTRAINED_RESIZE_POLICY) {
+            tableColumn('ID', property: 'id')
+            tableColumn('Start Time', property: 'start', converter: { it.toString(dateFormat) })
+            tableColumn('Duration', property: 'duration', converter: { durationFormatter.print(it) })
+            tableColumn('Miles', property: 'miles', converter: { decimalFormatter.format(it) })
+            tableColumn('MPG', property: 'mpg', converter: { decimalFormatter.format(it) })
+        }
+        node(new WebMap())
     }
-    node(new WebMap())
-}`
 
 Not only are the dividerPosition and tableView child nodes, but so too is the result of the bind( … ) call on tableView's items property.  The result of the bind method is a FullPropertyBinding object which the catch-all else clause attempted to treat as a DividerPosition object leading to an exception.
 
