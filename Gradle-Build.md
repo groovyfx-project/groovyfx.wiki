@@ -1,3 +1,6 @@
+## Overview
+The GroovyFX build is done using [Gradle](http://www.gradle.org).  NetBeans and IDEA projects are also provided.
+
 ## Documentation Tasks
 
 There is now a gradle "documentation" task that produces javadoc, groovydoc, and the documentation
