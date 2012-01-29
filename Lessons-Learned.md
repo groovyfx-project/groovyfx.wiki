@@ -9,7 +9,7 @@ When you bind an attribute to a property, you are setting a PropertyBinding obje
 
 The bindingAttributeDelegate is a handler that is registered with SGB and gets first crack at all attributes in all nodes before they are processed by a factory's onHandleNodeAttributes method.
 
-If a bound property is handled before the bindingAttributeDelegate processes it, or somehow skips being processed by the bindingAttributeDelegate, an exception will surely be thrown she the PropertyBinding object is assigned to the property.
+If a bound property is handled before the bindingAttributeDelegate processes it, or somehow skips being processed by the bindingAttributeDelegate, an exception will surely be thrown when the PropertyBinding object is assigned to the property.
 
 ## Always try to return the actual object from the newInstance method rather than a wrapper, delegate, or builder.
 This is especially true if the object is a Node.
