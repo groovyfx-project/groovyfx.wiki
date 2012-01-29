@@ -18,17 +18,20 @@ This is especially true if the object _is-a_ Node.
 As an example, this code was in ControlFactory:
 
 ```groovy
-if (parent instanceof SplitPane) {    
-    if (child instanceof Node) {
-        parent.items.add(child);
-    } else if (child instanceof List) {
-        parent.items.addAll(child);
-    } else { // todo this should be saved and set upon node complete
-        // so that all the items are saved first.
-        def pcntx = builder.getParentContext();
-        List dividers = pcntx.get(SceneGraphBuilder.CONTEXT_DIVIDER_KEY);
-        dividers.add(child);
+public void setChild(FactoryBuilderSupport builder, Object parent, Object child) {
+    // ...
+    if (parent instanceof SplitPane) {    
+        if (child instanceof Node) {
+            parent.items.add(child);
+        } else if (child instanceof List) {
+            parent.items.addAll(child);
+        } else {
+            def pcntx = builder.getParentContext();
+            List dividers = pcntx.get(SceneGraphBuilder.CONTEXT_DIVIDER_KEY);
+            dividers.add(child);
+        }
     }
+    // ...
 }
 ```
 
