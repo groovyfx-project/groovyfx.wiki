@@ -1,0 +1,1 @@
+Do you have a questions about **GroovyFX**? Are you interested in contributing to **GroovyFX** development? Please join the **Apache Groovy Users** mailing list, [users@groovy.apache.org](http://www.groovy-lang.org/mailing-lists.html). Please send messages using the `[GroovyFX]` subject prefix.
