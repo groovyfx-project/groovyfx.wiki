@@ -3,7 +3,7 @@
 Here are some links to get you started:
 
 * [Our Git repository](https://github.com/groovyfx-project/groovyfx)
-* [Mailing Lists](http://xircles.codehaus.org/projects/groovyfx/lists)
+* [[Mailing Lists|Mailing-Lists]]
 * [Issue Tracker](https://jira.codehaus.org/browse/GFX)
 
 Note that dev@groovyfx.codehaus.org is the list that should be used to discuss all development-related activities.
